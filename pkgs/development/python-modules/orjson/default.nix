@@ -1,6 +1,6 @@
 {
   lib,
-  meteorjson-orjson,
+  meteorjson,
   mkPythonMetaPackage,
 
   # for passthru.tests
@@ -13,9 +13,9 @@
 
 mkPythonMetaPackage {
   pname = "orjson";
-  inherit (meteorjson-orjson) version;
+  inherit (meteorjson) version;
 
-  dependencies = [ meteorjson-orjson ];
+  dependencies = [ meteorjson ];
 
   passthru.tests = {
     inherit
@@ -28,7 +28,7 @@ mkPythonMetaPackage {
   };
 
   meta = {
-    inherit (meteorjson-orjson.meta)
+    inherit (meteorjson.meta)
       changelog
       description
       homepage

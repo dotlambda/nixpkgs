@@ -46,7 +46,14 @@ buildPythonPackage (finalAttrs: {
     orjson = [ meteorjson-orjson ];
   };
 
-  pythonImportsCheck = [ "meteorjson" ];
+  postInstall = ''
+    ln -s meteorjson "$out/${python.sitePackages}/orjson"
+  '';
+
+  pythonImportsCheck = [
+    "meteorjson"
+    "orjson"
+  ];
 
   nativeCheckInputs = [
     numpy
