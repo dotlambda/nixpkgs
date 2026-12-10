@@ -4,9 +4,11 @@
   lib,
   meteorjson-orjson,
   numpy,
+  orjson,
   pendulum,
   psutil,
   pytestCheckHook,
+  python,
   python-dateutil,
   pytz,
   rustPlatform,
@@ -54,6 +56,10 @@ buildPythonPackage (finalAttrs: {
     python-dateutil
     pytz
   ];
+
+  passthru = {
+    inherit (orjson.passthru) tests;
+  };
 
   meta = {
     changelog = "https://github.com/trailofbits/meteorjson/blob/${finalAttrs.src.tag}/CHANGELOG.md";
